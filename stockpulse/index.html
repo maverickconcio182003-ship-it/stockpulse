@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StockPulse — Inventory Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ░░ SIDEBAR ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="logo-mark">SP</div>
+    <div class="logo-text">
+      <span class="logo-name">StockPulse</span>
+      <span class="logo-tagline">Inventory System</span>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <span class="nav-group-label">MAIN MENU</span>
+    <a class="nav-link active" data-view="dashboard" href="#">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-link" data-view="products" href="#">
+      <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Products
+    </a>
+    <a class="nav-link" data-view="alerts" href="#">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Stock Alerts
+      <span class="nav-badge" id="alertBadge" style="display:none">0</span>
+    </a>
+  </nav>
+
+  <div class="sb-footer">
+    <span class="mono-sm">v2.0 · Web Systems Finals</span>
+  </div>
+</aside>
+
+<!-- ░░ MAIN ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="layout-main" id="layoutMain">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="burger" id="burgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+    <div class="topbar-right">
+      <button class="btn-add" id="btnAddProduct" style="display:none">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Product
+      </button>
+    </div>
+  </header>
+
+  <!-- ▸ VIEW: DASHBOARD ──────────────────────────── -->
+  <section class="view active" id="view-dashboard">
+    <div class="view-inner">
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card" data-color="cyan"  style="--i:0">
+          <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+          <div class="kpi-body">
+            <div class="kpi-val" id="k-total">—</div>
+            <div class="kpi-label">Total Products</div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="green" style="--i:1">
+          <div class="kpi-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="kpi-body">
+            <div class="kpi-val" id="k-active">—</div>
+            <div class="kpi-label">Active Products</div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="amber" style="--i:2">
+          <div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div class="kpi-body">
+            <div class="kpi-val" id="k-low">—</div>
+            <div class="kpi-label">Low Stock</div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="red"   style="--i:3">
+          <div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="kpi-body">
+            <div class="kpi-val" id="k-out">—</div>
+            <div class="kpi-label">Out of Stock</div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="purple" style="--i:4">
+          <div class="kpi-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div class="kpi-body">
+            <div class="kpi-val" id="k-value">—</div>
+            <div class="kpi-label">Inventory Value</div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="teal"  style="--i:5">
+          <div class="kpi-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div class="kpi-body">
+            <div class="kpi-val" id="k-profit">—</div>
+            <div class="kpi-label">Potential Profit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-hd"><h2>Recent Products</h2></div>
+      <div class="table-card" id="dashTable"><div class="spinner"></div></div>
+
+    </div>
+  </section>
+
+  <!-- ▸ VIEW: PRODUCTS ───────────────────────────── -->
+  <section class="view" id="view-products">
+    <div class="view-inner">
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search name or SKU…"/>
+        </div>
+        <select id="filterCat" class="select-ctrl">
+          <option value="">All Categories</option>
+        </select>
+        <select id="filterStatus" class="select-ctrl">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+          <option value="discontinued">Discontinued</option>
+        </select>
+        <button class="btn-ghost" id="btnClear">Clear</button>
+      </div>
+
+      <div class="table-card" id="productsTable"><div class="spinner"></div></div>
+      <p class="table-meta" id="tableMeta"></p>
+
+    </div>
+  </section>
+
+  <!-- ▸ VIEW: ALERTS ─────────────────────────────── -->
+  <section class="view" id="view-alerts">
+    <div class="view-inner">
+      <div class="alert-banner">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Products at or below their reorder level — act now to avoid stockouts.
+      </div>
+      <div class="table-card" id="alertsTable"><div class="spinner"></div></div>
+    </div>
+  </section>
+
+</div><!-- /.layout-main -->
+
+<!-- ░░ MODAL — ADD / EDIT ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-hd">
+      <h2 class="modal-title" id="modalHeading">Add Product</h2>
+      <button class="modal-x" id="modalClose" aria-label="Close">✕</button>
+    </div>
+
+    <form id="productForm" novalidate>
+      <input type="hidden" id="fId"/>
+
+      <div class="form-grid">
+        <!-- row 1 -->
+        <div class="fg full">
+          <label for="fName">Product Name <em>*</em></label>
+          <input id="fName" type="text" class="fc" placeholder="e.g. Wireless Mouse"/>
+          <span class="fe" id="e-name"></span>
+        </div>
+
+        <!-- row 2 -->
+        <div class="fg">
+          <label for="fSku">SKU <em>*</em></label>
+          <input id="fSku" type="text" class="fc mono-input" placeholder="e.g. ELEC-001"/>
+          <span class="fe" id="e-sku"></span>
+        </div>
+        <div class="fg">
+          <label for="fCategory">Category</label>
+          <select id="fCategory" class="fc">
+            <option value="">— None —</option>
+          </select>
+        </div>
+
+        <!-- row 3 -->
+        <div class="fg">
+          <label for="fPrice">Selling Price (₱) <em>*</em></label>
+          <input id="fPrice" type="number" class="fc" min="0" step="0.01" placeholder="0.00"/>
+          <span class="fe" id="e-price"></span>
+        </div>
+        <div class="fg">
+          <label for="fCost">Unit Cost (₱)</label>
+          <input id="fCost" type="number" class="fc" min="0" step="0.01" placeholder="0.00"/>
+        </div>
+
+        <!-- row 4 -->
+        <div class="fg">
+          <label for="fStock">Stock Qty <em>*</em></label>
+          <input id="fStock" type="number" class="fc" min="0" placeholder="0"/>
+          <span class="fe" id="e-stock"></span>
+        </div>
+        <div class="fg">
+          <label for="fReorder">Reorder Level</label>
+          <input id="fReorder" type="number" class="fc" min="0" value="10"/>
+        </div>
+
+        <!-- row 5 -->
+        <div class="fg">
+          <label for="fUnit">Unit</label>
+          <select id="fUnit" class="fc">
+            <option value="pcs">pcs</option>
+            <option value="box">box</option>
+            <option value="pack">pack</option>
+            <option value="ream">ream</option>
+            <option value="case">case</option>
+            <option value="set">set</option>
+            <option value="roll">roll</option>
+            <option value="kg">kg</option>
+            <option value="liter">liter</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="fStatus">Status</label>
+          <select id="fStatus" class="fc">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="discontinued">Discontinued</option>
+          </select>
+        </div>
+
+        <!-- row 6 -->
+        <div class="fg full">
+          <label for="fDesc">Description</label>
+          <textarea id="fDesc" class="fc" rows="3" placeholder="Optional product description…"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-ft">
+        <button type="button" class="btn-ghost" id="btnCancel">Cancel</button>
+        <button type="submit" class="btn-save"  id="btnSave">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ░░ CONFIRM DIALOG ░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="modal-backdrop" id="confirmBackdrop">
+  <div class="modal confirm-modal">
+    <div class="confirm-icon">
+      <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+    </div>
+    <h3 class="confirm-title">Delete Product?</h3>
+    <p class="confirm-msg" id="confirmMsg">This cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn-ghost" id="confirmNo">Cancel</button>
+      <button class="btn-del"   id="confirmYes">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ TOAST ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="toast-shelf" id="toastShelf"></div>
+
+<!-- ░░ MOBILE OVERLAY ░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<div class="mob-overlay" id="mobOverlay"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
